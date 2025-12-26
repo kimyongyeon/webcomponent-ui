@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formatted Input Component Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .error-msg {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: 5px;
+      height: 20px;
+      /* reserve space */
+    }
+
+    /* Custom Styling for the component */
+    formatted-input {
+      --focus-border-color: #6200ea;
+      --focus-box-shadow: 0 0 0 2px rgba(98, 0, 234, 0.2);
+      --border-radius: 6px;
+    }
+
+    .code-block {
+      background: #eee;
+      padding: 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.9em;
+      margin-top: 5px;
+      display: block;
+    }
+  </style>
+  <script src="formatted-input.js" defer></script>
+</head>
+
+<body>
+
+  <h1>Formatted Input Demo</h1>
+
+  <div class="form-group">
+    <label>1. Number Only (Max 5)</label>
+    <formatted-input id="input-number" allowed-pattern="number" max-length="5" placeholder="Numbers only..."
+      error-target="error-1" error-message="Only numbers allowed!" next-focus="input-english">
+    </formatted-input>
+    <div id="error-1" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input allowed-pattern="number" max-length="5" ...&gt;</span>
+  </div>
+
+  <div class="form-group">
+    <label>2. English Only (Uppercase)</label>
+    <formatted-input id="input-english" allowed-pattern="english" text-transform="uppercase" placeholder="ABC..."
+      error-target="error-2" error-message="English characters only!" next-focus="input-korean">
+    </formatted-input>
+    <div id="error-2" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input allowed-pattern="english" text-transform="uppercase" ...&gt;</span>
+  </div>
+
+  <div class="form-group">
+    <label>3. Korean Only</label>
+    <formatted-input id="input-korean" allowed-pattern="korean" placeholder="한글 입력..." error-target="error-3"
+      error-message="한글만 입력 가능합니다!" next-focus="input-custom">
+    </formatted-input>
+    <div id="error-3" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input allowed-pattern="korean" ...&gt;</span>
+  </div>
+
+  <div class="form-group">
+    <label>4. Custom Regex (Alphanumeric)</label>
+    <formatted-input id="input-custom" allowed-pattern="[a-zA-Z0-9]" placeholder="Alphanumeric..."
+      error-target="error-4" error-message="Special characters not allowed!" next-focus="input-required">
+    </formatted-input>
+    <div id="error-4" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input allowed-pattern="[a-zA-Z0-9]" ...&gt;</span>
+  </div>
+
+  <!-- NEW: Required & Min Length -->
+  <div class="form-group">
+    <label>5. Required + Min Length (3)</label>
+    <formatted-input id="input-required" placeholder="Required field..." required min-length="3" error-target="error-5"
+      error-message="Must be at least 3 chars & required!" next-focus="input-email">
+    </formatted-input>
+    <div id="error-5" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input required min-length="3" ...&gt;</span>
+  </div>
+
+  <!-- NEW: Validate Pattern (Email) -->
+  <div class="form-group">
+    <label>6. Validate Pattern (Email)</label>
+    <formatted-input id="input-email" placeholder="example@mail.com" validate-pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+      error-target="error-6" error-message="Invalid email format!" next-focus="input-js-valid">
+    </formatted-input>
+    <div id="error-6" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input validate-pattern="^[^@\s]+@..." ...&gt;</span>
+  </div>
+
+  <!-- NEW: Custom JS Validator -->
+  <div class="form-group">
+    <label>7. Custom JS Validator (Must contain "admin")</label>
+    <formatted-input id="input-js-valid" placeholder="Type 'admin' here..." error-target="error-7"
+      error-message="Value must contain 'admin'!">
+    </formatted-input>
+    <div id="error-7" class="error-msg"></div>
+    <span class="code-block">input.customValidator = (val) => val.includes('admin')</span>
+  </div>
+
+  <!-- NEW: Input Masking -->
+  <div class="form-group">
+    <label>8. Masking (Phone Number)</label>
+    <formatted-input id="input-phone" mask="000-0000-0000" placeholder="010-0000-0000" error-target="error-8"
+      error-message="Incomplete phone number!" validate-pattern="^010-\d{4}-\d{4}$">
+    </formatted-input>
+    <div id="error-8" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input mask="000-0000-0000" ...&gt;</span>
+  </div>
+
+  <div class="form-group">
+    <label>9. Masking (Credit Card)</label>
+    <formatted-input id="input-card" mask="0000-0000-0000-0000" placeholder="0000-0000-0000-0000" error-target="error-9"
+      validate-pattern="^\d{4}-\d{4}-\d{4}-\d{4}$">
+    </formatted-input>
+    <div id="error-9" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input mask="0000-0000-0000-0000" ...&gt;</span>
+  </div>
+
+  <div class="form-group">
+    <label>10. Resident Number (Secure Masking + 1s Delay)</label>
+    <formatted-input id="input-resident" secure-mask="000000-0******" mask-delay="1000" placeholder="000000-0******"
+      error-target="error-10" error-message="Check resident number!" next-focus="input-number">
+    </formatted-input>
+    <div id="error-10" class="error-msg"></div>
+    <span class="code-block">&lt;formatted-input secure-mask="000000-0******" mask-delay="1000" ...&gt;</span>
+    <button onclick="alert(document.getElementById('input-resident').value)"
+      style="margin-top:5px; padding:5px 10px;">Check Real Value</button>
+  </div>
+
+  <script>
+    // Attach custom validator
+    window.addEventListener('load', () => {
+      const adminInput = document.getElementById('input-js-valid');
+      if (adminInput) {
+        adminInput.customValidator = (val) => {
+          return val.includes('admin');
+        };
+      }
+    });
+  </script>
+
+</body>
+
+</html>
